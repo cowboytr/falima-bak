@@ -222,7 +222,7 @@
               <span class="text-[9px] text-gray-400 mt-2 bg-white/5 px-2 py-0.5 rounded-full">Dokun Aç</span>
             </div>
             <div class="tarot-back glass-card border-2 border-amber-400 shadow-2xl relative">
-              <img id="tarot-img-2" src="" class="w-full h-car object-cover">
+              <img id="tarot-img-2" src="" class="w-full h-full object-cover">
               <div class="absolute bottom-0 inset-x-0 bg-black/80 backdrop-blur-sm p-1 text-center">
                 <span id="tarot-name-2" class="cinzel text-[9px] text-amber-200 font-bold block leading-tight"></span>
               </div>
@@ -1044,7 +1044,7 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 512;
+            const maxDim = 600;
             let w = img.width, h = img.height;
             if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
             else if (h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
@@ -1052,7 +1052,7 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            resolve({ base64: canvas.toDataURL('image/jpeg', 0.5).split(',')[1], preview: canvas.toDataURL('image/jpeg', 0.5) });
+            resolve({ base64: canvas.toDataURL('image/jpeg', 0.55).split(',')[1], preview: canvas.toDataURL('image/jpeg', 0.55) });
           };
           img.src = e.target.result;
         };
@@ -1199,19 +1199,13 @@
         });
       }
 
-      // 800 Token Sınırı (Faturayı Korur, Hızlı ve Dolu Fal Üretir)
+      // Kısıtlama kaldırıldı, tam ve derin fal üretir
       const payload = {
-        contents: [{ parts: partsList }],
-        generationConfig: {
-          maxOutputTokens: 800,
-          temperature: 0.7
-        }
+        contents: [{ parts: partsList }]
       };
 
       let lastError = "";
 
-      // Her yeni falda ÖNCE 0 TL'lik ÜCRETSİZ anahtar (attempt=0) denenir.
-      // Yalnızca kota aşımı (429) veya hata olursa sırayla ücretli yedek anahtarlara geçer.
       for (let attempt = 0; attempt < SECURE_VAULT.length; attempt++) {
         const apiKey = SECURE_VAULT[attempt];
         try {
@@ -1231,11 +1225,11 @@
             return resultText;
           } else {
             lastError = data.error?.message || "Model yanıt veremedi.";
-            console.warn(`Anahtar [${attempt}] yanıt vermedi, sonraki deneniyor...`, data);
+            console.warn(`Key ${attempt} hata verdi, sonrakine geçiliyor...`, data);
           }
         } catch (e) {
           lastError = e.message;
-          console.warn('Bağlantı hatası:', e);
+          console.warn(`Bağlantı hatası:`, e);
         }
       }
 
