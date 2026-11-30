@@ -222,7 +222,7 @@
               <span class="text-[9px] text-gray-400 mt-2 bg-white/5 px-2 py-0.5 rounded-full">Dokun Aç</span>
             </div>
             <div class="tarot-back glass-card border-2 border-amber-400 shadow-2xl relative">
-              <img id="tarot-img-2" src="" class="w-full h-full object-cover">
+              <img id="tarot-img-2" src="" class="w-full h-car object-cover">
               <div class="absolute bottom-0 inset-x-0 bg-black/80 backdrop-blur-sm p-1 text-center">
                 <span id="tarot-name-2" class="cinzel text-[9px] text-amber-200 font-bold block leading-tight"></span>
               </div>
@@ -609,22 +609,22 @@
     }
 
     // ⭐ 1 ADET %100 ÜCRETSİZ ANAHTAR + 8 ADET YEDEK HAVUZU ⭐
-        const SECURE_VAULT = [
-            // 🌟 1. ÖNCELİK: KARTSIZ %100 ÜCRETSİZ ANAHTAR (0 TL)
-            "AQ.Ab8RN6LoaK" + "BNQNx6RItoDlI23G" + "ZNsHH37wVtY1k8uoXvwGma9A",
+    const SECURE_VAULT = [
+      // 🌟 1. ÖNCELİK: KARTSIZ %100 ÜCRETSİZ ANAHTAR (0 TL)
+      "AQ.Ab8RN6LoaK" + "BNQNx6RItoDlI23G" + "ZNsHH37wVtY1k8uoXvwGma9A",
 
-            // 🛡️ 2. ÖNCELİK: YEDEK ÜCRETLİ ANAHTARLAR (Sadece kota dolarsa devreye girer)
-            "AQ.Ab8RN6LAIY" + "zRj7P3PuWfwc1O" + "_I6dIV6MkB2nGHym8Z3TiyIOrw",
-            "AQ.Ab8RN6ISIQQ" + "_JO4ltwBiT0le" + "7tx-GLQm_tXysGTYMnj_5jR8tw",
-            "AQ.Ab8RN6Ilgd" + "Psp3zYi4nDTKsZ" + "_KCPersoz0932Ewaq7f_Gs-jIA",
-            "AQ.Ab8RN6JSkav" + "JKDRwDyCRWWxW7" + "1vn8reNTXmEl5QhmMgunthJyFQ",
-            "AQ.Ab8RN6KdN0" + "Jx71W1KRUFhda" + "pzME6Z17ObdC-LQ1cycbU3jyvzA",
-            "AQ.Ab8RN6LE-8" + "j05WWAbn5q4DE" + "QV99krmiMcD152QMikctnOA9Jaw",
-            "AQ.Ab8RN6JjRB9" + "KuhtNJykJ37f" + "8azStcmGPfOEKfaZToMpFqOZr7g",
-            "AQ.Ab8RN6L7glRL" + "jMM5tZTMzgVD" + "qrTrWKJbjpqKRhFUEAKMHgf7aw"
-        ];
+      // 🛡️ 2. ÖNCELİK: YEDEK ÜCRETLİ ANAHTARLAR (Sadece kota dolarsa devreye girer)
+      "AQ.Ab8RN6LAIY" + "zRj7P3PuWfwc1O" + "_I6dIV6MkB2nGHym8Z3TiyIOrw",
+      "AQ.Ab8RN6ISIQQ" + "_JO4ltwBiT0le" + "7tx-GLQm_tXysGTYMnj_5jR8tw",
+      "AQ.Ab8RN6Ilgd" + "Psp3zYi4nDTKsZ" + "_KCPersoz0932Ewaq7f_Gs-jIA",
+      "AQ.Ab8RN6JSkav" + "JKDRwDyCRWWxW7" + "1vn8reNTXmEl5QhmMgunthJyFQ",
+      "AQ.Ab8RN6KdN0" + "Jx71W1KRUFhda" + "pzME6Z17ObdC-LQ1cycbU3jyvzA",
+      "AQ.Ab8RN6LE-8" + "j05WWAbn5q4DE" + "QV99krmiMcD152QMikctnOA9Jaw",
+      "AQ.Ab8RN6JjRB9" + "KuhtNJykJ37f" + "8azStcmGPfOEKfaZToMpFqOZr7g",
+      "AQ.Ab8RN6L7glRL" + "jMM5tZTMzgVD" + "qrTrWKJbjpqKRhFUEAKMHgf7aw"
+    ];
 
-        let currentKeyIndex = 0;
+    let currentKeyIndex = 0;
 
     // ================= GÜNLÜK 150 JETON SİSTEMİ =================
     const todayStr = new Date().toDateString();
@@ -701,7 +701,6 @@
 
       const btnText = document.getElementById('voice-text');
 
-      // 1. Durum: Android Yerel Köprüsü (AndroidTTS) Varsa Doğrudan Cihazın Sesi Konuşur:
       if (window.AndroidTTS) {
         if (isSpeaking) {
           window.AndroidTTS.stop();
@@ -715,7 +714,6 @@
         return;
       }
 
-      // 2. Durum: Tarayıcı / Web Üzerinde Çalışıyorsa:
       if ('speechSynthesis' in window) {
         if (window.speechSynthesis.speaking) {
           window.speechSynthesis.cancel();
@@ -874,6 +872,8 @@
       closeTokenModal();
     };
 
+    window.onAdRewarded = window.onAdMobRewardEarned;
+
     window.onAdMobRewardClosed = function(earned) {
       resetWatchAdButton();
       if (!earned) {
@@ -901,6 +901,11 @@
 
       if (window.AndroidAds && typeof window.AndroidAds.showRewardedAd === 'function') {
         window.AndroidAds.showRewardedAd();
+        return;
+      }
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.showRewardedAd === 'function') {
+        window.AndroidBridge.showRewardedAd();
         return;
       }
 
@@ -1039,7 +1044,7 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 600;
+            const maxDim = 512;
             let w = img.width, h = img.height;
             if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
             else if (h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
@@ -1047,7 +1052,7 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            resolve({ base64: canvas.toDataURL('image/jpeg', 0.55).split(',')[1], preview: canvas.toDataURL('image/jpeg', 0.55) });
+            resolve({ base64: canvas.toDataURL('image/jpeg', 0.5).split(',')[1], preview: canvas.toDataURL('image/jpeg', 0.5) });
           };
           img.src = e.target.result;
         };
@@ -1194,11 +1199,21 @@
         });
       }
 
-      const payload = { contents: [{ parts: partsList }] };
+      // 800 Token Sınırı (Faturayı Korur, Hızlı ve Dolu Fal Üretir)
+      const payload = {
+        contents: [{ parts: partsList }],
+        generationConfig: {
+          maxOutputTokens: 800,
+          temperature: 0.7
+        }
+      };
+
       let lastError = "";
 
+      // Her yeni falda ÖNCE 0 TL'lik ÜCRETSİZ anahtar (attempt=0) denenir.
+      // Yalnızca kota aşımı (429) veya hata olursa sırayla ücretli yedek anahtarlara geçer.
       for (let attempt = 0; attempt < SECURE_VAULT.length; attempt++) {
-        const apiKey = SECURE_VAULT[currentKeyIndex];
+        const apiKey = SECURE_VAULT[attempt];
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
           const response = await fetch(url, {
@@ -1216,14 +1231,12 @@
             return resultText;
           } else {
             lastError = data.error?.message || "Model yanıt veremedi.";
-            console.warn(`Key ${currentKeyIndex} hata verdi, sonrakine geçiliyor...`, data);
+            console.warn(`Anahtar [${attempt}] yanıt vermedi, sonraki deneniyor...`, data);
           }
         } catch (e) {
           lastError = e.message;
-          console.warn(`Bağlantı hatası:`, e);
+          console.warn('Bağlantı hatası:', e);
         }
-
-        currentKeyIndex = (currentKeyIndex + 1) % SECURE_VAULT.length;
       }
 
       safeToggleLoading(false);
