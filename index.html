@@ -1205,7 +1205,7 @@
                 const compressed = canvas.toDataURL('image/jpeg', quality);
                 resolve(compressed.split(',')[1]);
             };
-            img.onerror = () => resolve(base64Str); // Hata durumunda orijinali dön
+            img.onerror = () => resolve(base64Str);
         });
     }
 
@@ -1222,7 +1222,7 @@
         }
     }
 
-    // 800 Token Sınırı (Faturayı Korur, Hızlı ve Dolu Fal Üretir)
+    // 800 Token Sınırı (Faturayı Korur)
     const payload = {
         contents: [{ parts: partsList }],
         generationConfig: {
@@ -1233,6 +1233,43 @@
 
     let lastError = "";
 
+    // 1. Önce %100 Ücretsiz Anahtar (0 TL), Kotası Biterse Ücretli 8 Anahtar Havuzu
+    const allKeysToTry = [
+        "AQ.Ab8RN6LoaK" + "BNQNx6RItoDlI23G" + "ZNsHH37wVtY1k8uoXvwGma9A", // %100 Bedava
+        ...SECURE_VAULT // Ücretli Yedek Havuz
+    ];
+
+    for (let attempt = 0; attempt < allKeysToTry.length; attempt++) {
+        const apiKey = allKeysToTry[attempt];
+        try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.candidates && data.candidates[0].content && data.candidates[0].content.parts[0].text) {
+                safeToggleLoading(false);
+                const resultText = data.candidates[0].content.parts[0].text;
+                saveToHistory(resultText);
+                return resultText;
+            } else {
+                lastError = data.error?.message || "Model yanıt veremedi.";
+                console.warn(`Anahtar ${attempt} hata verdi, sonrakine geçiliyor...`, data);
+            }
+        } catch (e) {
+            lastError = e.message;
+            console.warn('Bağlantı hatası:', e);
+        }
+    }
+
+    safeToggleLoading(false);
+    alert("Yapay Zeka Bağlantı Uyarısı: " + lastError);
+    throw new Error(lastError);
+}
     // 1. Önce %100 Ücretsiz Anahtar (0 TL), Kotası Biterse Ücretli 8 Anahtar Havuzu
     const allKeysToTry = [
         "AQ.Ab8RN6LoaK" + "BNQNx6RItoDlI23G" + "ZNsHH37wVtY1k8uoXvwGma9A", // %100 Bedava
