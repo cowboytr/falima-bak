@@ -176,7 +176,7 @@
 
       <div id="preview-grid" class="hidden grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-amber-500/20"></div>
 
-      <!-- AKLINDAKİ ÖZEL NİYET / SORU KUTUSU -->
+      <!-- AKLINDAKİ ÖZEL NİYET / SORU KUTUSU (GİZLİ SİLAH) -->
       <div class="mt-4 pt-3 border-t border-white/10 text-left">
         <label class="block text-[11px] text-amber-300 font-semibold mb-1 flex items-center gap-1.5">
           <i class="fa-solid fa-sparkles text-amber-400"></i> Fincanı Kapatırken Tuttuğun Niyet (İsteğe Bağlı):
@@ -646,11 +646,11 @@
       <i class="fa-solid fa-moon absolute inset-0 m-auto text-amber-400 text-2xl animate-pulse"></i>
     </div>
     <p id="loading-msg" class="cinzel text-amber-300 font-bold text-sm tracking-wider">Mistik Enerji Taranıyor...</p>
-    <p id="loading-submsg" class="text-xs text-purple-300 mt-1">Sırlar bir bir açığa çıkıyor...</p>
+    <p class="text-xs text-purple-300 mt-1">Sırlar bir bir açığa çıkıyor...</p>
   </div>
 
   <div class="text-center text-[10px] text-gray-500 py-3 mt-4">
-    ✦ Falıma Bak v2.1 (Kararlı Sürüm) ✦
+    ✦ Falıma Bak v1.9 (Kişiselleştirilmiş Mağaza Sürümü) ✦
   </div>
 
   <canvas id="story-canvas" width="1080" height="1920" class="hidden"></canvas>
@@ -661,14 +661,25 @@
       navigator.serviceWorker.register('sw.js');
     }
 
-    // ⭐ YENİ GÜVENLİ VE %100 ÜCRETSİZ ANAHTAR HAVUZU ⭐
+    // ⭐ 1 ADET %100 ÜCRETSİZ ANAHTAR + 8 ADET YEDEK HAVUZU ⭐
     const SECURE_VAULT = [
-      "AQ.Ab8RN6IaLA" + "3IChlqsaZJq7C9wN" + "owCVSrKcxg3HYyVgHuaoY5uw"
+      // 🌟 1. ÖNCELİK: KARTSIZ %100 ÜCRETSİZ ANAHTAR (0 TL)
+      "AQ.Ab8RN6LoaK" + "BNQNx6RItoDlI23G" + "ZNsHH37wVtY1k8uoXvwGma9A",
+
+      // 🛡️ 2. ÖNCELİK: YEDEK ÜCRETLİ ANAHTARLAR (Sadece kota dolarsa devreye girer)
+      "AQ.Ab8RN6LAIY" + "zRj7P3PuWfwc1O" + "_I6dIV6MkB2nGHym8Z3TiyIOrw",
+      "AQ.Ab8RN6ISIQQ" + "_JO4ltwBiT0le" + "7tx-GLQm_tXysGTYMnj_5jR8tw",
+      "AQ.Ab8RN6Ilgd" + "Psp3zYi4nDTKsZ" + "_KCPersoz0932Ewaq7f_Gs-jIA",
+      "AQ.Ab8RN6JSkav" + "JKDRwDyCRWWxW7" + "1vn8reNTXmEl5QhmMgunthJyFQ",
+      "AQ.Ab8RN6KdN0" + "Jx71W1KRUFhda" + "pzME6Z17ObdC-LQ1cycbU3jyvzA",
+      "AQ.Ab8RN6LE-8" + "j05WWAbn5q4DE" + "QV99krmiMcD152QMikctnOA9Jaw",
+      "AQ.Ab8RN6JjRB9" + "KuhtNJykJ37f" + "8azStcmGPfOEKfaZToMpFqOZr7g",
+      "AQ.Ab8RN6L7glRL" + "jMM5tZTMzgVD" + "qrTrWKJbjpqKRhFUEAKMHgf7aw"
     ];
 
     let currentKeyIndex = 0;
 
-    // ================= GÜNLÜK 60 JETON SİSTEMİ =================
+    // ================= GÜNLÜK 60 JETON SİSTEMİ (TATLI VE ETKİLİ DENGE) =================
     const todayStr = new Date().toDateString();
     const lastDailyGrant = localStorage.getItem('last_daily_grant');
 
@@ -859,16 +870,11 @@
     ];
     let chosenTarotCards = [null, null, null];
 
-    function safeToggleLoading(show, message = "Mistik Enerji Taranıyor...") {
+    function safeToggleLoading(show) {
       const el = document.getElementById('loading');
-      const msgEl = document.getElementById('loading-msg');
       if (el) {
-        if (show) {
-          if (msgEl) msgEl.innerText = message;
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
+        if (show) el.classList.remove('hidden');
+        else el.classList.add('hidden');
       }
     }
 
@@ -938,7 +944,7 @@
       alert("Video reklam hazırlanıyor, lütfen birkaç saniye sonra tekrar dokunun.");
     };
 
-    // ADMOB REKLAM ÇAĞIRICI
+    // ADMOB REKLAM ÇAĞIRICI: Android'de yerel video açar; masaüstü tarayıcısında test için simüle eder.
     window.watchRewardedAd = function() {
       const btn = document.getElementById('btn-watch-ad');
       if (btn) {
@@ -957,7 +963,7 @@
         return;
       }
 
-      // Masaüstü Test Simülasyonu
+      // Bilgisayar / Masaüstü test simülasyonu
       setTimeout(() => {
         userTokens += 50;
         updateTokenUI();
@@ -1258,12 +1264,9 @@
       btn.classList.remove('opacity-50');
     };
 
-    // OTOMATİK BEKLEME YARDIMCISI (Google 503 nefeslenme süresi)
-    const delay = (ms) => new Promise(res => setTimeout(res, ms));
-
-    // GEMINI ÇAĞIRICI: %100 Ücretsiz Anahtar + Otomatik 3 Kez Tekrar Deneme (503 Zırhı)
+    // GEMINI ÇAĞIRICI: Önce 0 TL'lik kartsız anahtarı dener, kota biterse 8'li ücretli havuza geçer.
     async function callGemini(promptText, imagesB64 = []) {
-      safeToggleLoading(true, "Mistik Enerji Taranıyor...");
+      safeToggleLoading(true);
 
       const cosmicSeeds = [
         "Bugün gökyüzünde sıra dışı bir enerji var. Kehanetlerinde asla klasik, birbirini tekrar eden kalıplar kullanma; nokta atışı, keskin ve şaşırtıcı detaylar ver.",
@@ -1292,20 +1295,12 @@
         }
       };
 
-      const apiKey = SECURE_VAULT[0];
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
-
-      // GOOGLE 503 "HIGH DEMAND" HATASINA KARŞI 3 KADEMELİ OTOMATİK TEKRAR ZIRHI
-      const maxRetries = 3;
       let lastError = "";
 
-      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      for (let attempt = 0; attempt < SECURE_VAULT.length; attempt++) {
+        const apiKey = SECURE_VAULT[attempt];
         try {
-          if (attempt > 1) {
-            safeToggleLoading(true, "Yıldızlar hizalanıyor, kehanet açılıyor...");
-            await delay(2000); // Google sunucusunun nefeslenmesi için 2 saniye bekle
-          }
-
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
           const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1321,22 +1316,16 @@
             return resultText;
           } else {
             lastError = data.error?.message || "Model yanıt veremedi.";
-            console.warn(`Deneme [${attempt}] başarısız:`, lastError);
-            
-            // Eğer hata "High demand" veya 503 ise döngü kırılmasın, sonraki denemeye geçsin
-            if (response.status === 503 || (data.error && data.error.code === 503) || lastError.toLowerCase().includes('demand')) {
-              continue;
-            }
+            console.warn(`Key ${attempt} hata verdi, sonrakine geçiliyor...`, data);
           }
         } catch (e) {
           lastError = e.message;
-          console.warn(`Bağlantı hatası [${attempt}]:`, e);
+          console.warn(`Bağlantı hatası:`, e);
         }
       }
 
       safeToggleLoading(false);
-      // Kullanıcıyı korkutmayan mistik ve şık hata mesajı
-      alert("✦ Mistik enerjiler şu an çok yoğun. Lütfen fincanınızı dinlendirin ve birkaç saniye sonra tekrar dokunun.");
+      alert("Yapay Zeka Bağlantı Uyarısı: " + lastError);
       throw new Error(lastError);
     }
 
@@ -1399,8 +1388,9 @@
       const wishBadge = document.getElementById('wish-energy-badge');
       symbolsList.innerHTML = "";
 
+      // Dinamik Mistik Dilek Enerjisi Hesaplama (Günün Ritüeli)
       if (wishBadge) {
-        const randomEnergy = Math.floor(Math.random() * 20) + 78;
+        const randomEnergy = Math.floor(Math.random() * 20) + 78; // %78 ile %98 arası
         wishBadge.innerText = `✦ Günün Dilek Enerjisi: %${randomEnergy}`;
       }
 
