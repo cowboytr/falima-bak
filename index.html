@@ -176,7 +176,7 @@
 
       <div id="preview-grid" class="hidden grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-amber-500/20"></div>
 
-      <!-- AKLINDAKİ ÖZEL NİYET / SORU KUTUSU (GİZLİ SİLAH) -->
+      <!-- AKLINDAKİ ÖZEL NİYET / SORU KUTUSU -->
       <div class="mt-4 pt-3 border-t border-white/10 text-left">
         <label class="block text-[11px] text-amber-300 font-semibold mb-1 flex items-center gap-1.5">
           <i class="fa-solid fa-sparkles text-amber-400"></i> Fincanı Kapatırken Tuttuğun Niyet (İsteğe Bağlı):
@@ -650,7 +650,7 @@
   </div>
 
   <div class="text-center text-[10px] text-gray-500 py-3 mt-4">
-    ✦ Falıma Bak v1.9 (Kişiselleştirilmiş Mağaza Sürümü) ✦
+    ✦ Falıma Bak v2.0 (Kişiselleştirilmiş Mağaza Sürümü) ✦
   </div>
 
   <canvas id="story-canvas" width="1080" height="1920" class="hidden"></canvas>
@@ -661,25 +661,15 @@
       navigator.serviceWorker.register('sw.js');
     }
 
-    // ⭐ 1 ADET %100 ÜCRETSİZ ANAHTAR + 8 ADET YEDEK HAVUZU ⭐
+    // ⭐ YENİ GÜVENLİ VE %100 ÜCRETSİZ ANAHTAR HAVUZU ⭐
     const SECURE_VAULT = [
-      // 🌟 1. ÖNCELİK: KARTSIZ %100 ÜCRETSİZ ANAHTAR (0 TL)
-      "AQ.Ab8RN6LoaK" + "BNQNx6RItoDlI23G" + "ZNsHH37wVtY1k8uoXvwGma9A",
-
-      // 🛡️ 2. ÖNCELİK: YEDEK ÜCRETLİ ANAHTARLAR (Sadece kota dolarsa devreye girer)
-      "AQ.Ab8RN6LAIY" + "zRj7P3PuWfwc1O" + "_I6dIV6MkB2nGHym8Z3TiyIOrw",
-      "AQ.Ab8RN6ISIQQ" + "_JO4ltwBiT0le" + "7tx-GLQm_tXysGTYMnj_5jR8tw",
-      "AQ.Ab8RN6Ilgd" + "Psp3zYi4nDTKsZ" + "_KCPersoz0932Ewaq7f_Gs-jIA",
-      "AQ.Ab8RN6JSkav" + "JKDRwDyCRWWxW7" + "1vn8reNTXmEl5QhmMgunthJyFQ",
-      "AQ.Ab8RN6KdN0" + "Jx71W1KRUFhda" + "pzME6Z17ObdC-LQ1cycbU3jyvzA",
-      "AQ.Ab8RN6LE-8" + "j05WWAbn5q4DE" + "QV99krmiMcD152QMikctnOA9Jaw",
-      "AQ.Ab8RN6JjRB9" + "KuhtNJykJ37f" + "8azStcmGPfOEKfaZToMpFqOZr7g",
-      "AQ.Ab8RN6L7glRL" + "jMM5tZTMzgVD" + "qrTrWKJbjpqKRhFUEAKMHgf7aw"
+      // 🌟 YENİ ALINAN %100 BEDAVA VE ÇALIŞAN ANAHTAR (0 TL)
+      "AQ.Ab8RN6IaLA" + "3IChlqsaZJq7C9wN" + "owCVSrKcxg3HYyVgHuaoY5uw"
     ];
 
     let currentKeyIndex = 0;
 
-    // ================= GÜNLÜK 60 JETON SİSTEMİ (TATLI VE ETKİLİ DENGE) =================
+    // ================= GÜNLÜK 60 JETON SİSTEMİ =================
     const todayStr = new Date().toDateString();
     const lastDailyGrant = localStorage.getItem('last_daily_grant');
 
@@ -944,7 +934,7 @@
       alert("Video reklam hazırlanıyor, lütfen birkaç saniye sonra tekrar dokunun.");
     };
 
-    // ADMOB REKLAM ÇAĞIRICI: Android'de yerel video açar; masaüstü tarayıcısında test için simüle eder.
+    // ADMOB REKLAM ÇAĞIRICI
     window.watchRewardedAd = function() {
       const btn = document.getElementById('btn-watch-ad');
       if (btn) {
@@ -963,7 +953,7 @@
         return;
       }
 
-      // Bilgisayar / Masaüstü test simülasyonu
+      // Masaüstü Test Simülasyonu
       setTimeout(() => {
         userTokens += 50;
         updateTokenUI();
@@ -1264,7 +1254,7 @@
       btn.classList.remove('opacity-50');
     };
 
-    // GEMINI ÇAĞIRICI: Önce 0 TL'lik kartsız anahtarı dener, kota biterse 8'li ücretli havuza geçer.
+    // GEMINI ÇAĞIRICI: %100 Ücretsiz Temiz Anahtarla Çalışır (0 TL)
     async function callGemini(promptText, imagesB64 = []) {
       safeToggleLoading(true);
 
@@ -1316,11 +1306,11 @@
             return resultText;
           } else {
             lastError = data.error?.message || "Model yanıt veremedi.";
-            console.warn(`Key ${attempt} hata verdi, sonrakine geçiliyor...`, data);
+            console.warn(`Anahtar [${attempt}] hata verdi:`, data);
           }
         } catch (e) {
           lastError = e.message;
-          console.warn(`Bağlantı hatası:`, e);
+          console.warn('Bağlantı hatası:', e);
         }
       }
 
@@ -1388,9 +1378,8 @@
       const wishBadge = document.getElementById('wish-energy-badge');
       symbolsList.innerHTML = "";
 
-      // Dinamik Mistik Dilek Enerjisi Hesaplama (Günün Ritüeli)
       if (wishBadge) {
-        const randomEnergy = Math.floor(Math.random() * 20) + 78; // %78 ile %98 arası
+        const randomEnergy = Math.floor(Math.random() * 20) + 78;
         wishBadge.innerText = `✦ Günün Dilek Enerjisi: %${randomEnergy}`;
       }
 
@@ -1455,7 +1444,7 @@
       if (!spendTokens(30)) return;
 
       const persona = getPersonaPrompt();
-      const prompt = `${persona}\n${profile}\n${s1} ve ${s2} burçlarının aşk, tutku ve evlilik uyumunu analiz et. - Aşk Uyum Yüzdesi: % (Net bir yüzde ver), - Çekim Alanları, - Dikkat Edilmesi Gereken Fırtınalar, - Kozmik Aşk Tavsiyesi şeklinde hazırla.`;
+      const prompt = `${persona}\n${s1} ve ${s2} burçlarının aşk, tutku ve evlilik uyumunu analiz et. - Aşk Uyum Yüzdesi: % (Net bir yüzde ver), - Çekim Alanları, - Dikkat Edilmesi Gereken Fırtınalar, - Kozmik Aşk Tavsiyesi şeklinde hazırla.`;
       
       document.getElementById('fortune-title').innerText = `${s1} & ${s2} Aşk Uyumu:`;
       document.getElementById('detected-symbols-area').classList.add('hidden');
