@@ -60,22 +60,18 @@
 </head>
 <body class="p-4 max-w-md mx-auto pb-32 selection:bg-amber-500/30">
 
-  <!-- 1. BAŞLIK VE LOGO -->
   <header class="text-center pt-3 mb-5 relative flex flex-col items-center justify-center">
     <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-64 h-24 bg-amber-500/15 rounded-full blur-2xl pointer-events-none"></div>
-
     <div class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center border-2 border-amber-400/60 shadow-xl shadow-amber-500/25 gold-glow mb-2">
       <i class="fa-solid fa-moon text-3xl text-amber-300 animate-pulse"></i>
     </div>
-
     <h1 class="cinzel text-2xl sm:text-3xl font-black tracking-widest gold-gradient-text leading-tight text-center">FALIMA BAK</h1>
     <p class="text-[10px] sm:text-[11px] text-amber-200/80 font-semibold tracking-widest uppercase mt-1 text-center">✦ 78 KARTLI MİSTİK KEHANET & FAL REHBERİ ✦</p>
   </header>
 
-  <!-- 2. KULLANICI KONTROL BARI -->
   <div class="glass-card rounded-2xl p-2 mb-4 flex items-center justify-between gap-1 text-xs">
     <button onclick="openTokenModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center gap-1 text-xs text-amber-300 font-bold active:scale-95 transition">
-      <span>🪙</span> <span id="token-balance">50</span> <span class="text-[10px] text-amber-400/80 font-normal">Jeton</span>
+      <span>🪙</span> <span id="token-balance">20</span> <span class="text-[10px] text-amber-400/80 font-normal">Jeton</span>
     </button>
 
     <button onclick="toggleAmbientMusic()" id="btn-ambient" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-1 text-gray-300 hover:text-amber-300 transition active:scale-95">
@@ -99,7 +95,6 @@
     </div>
   </div>
 
-  <!-- 3. FALCI PERSONASI -->
   <div class="glass-card rounded-2xl p-2.5 mb-4 flex items-center justify-between text-xs">
     <span class="text-[11px] text-gray-400 font-medium ml-1">Falcın:</span>
     <div class="flex gap-1.5">
@@ -109,7 +104,6 @@
     </div>
   </div>
 
-  <!-- 4. MENÜ -->
   <nav class="mb-5 space-y-1.5">
     <div class="grid grid-cols-4 gap-1.5">
       <button onclick="setTab('kahve')" id="tab-kahve" class="h-16 rounded-2xl border glass-tab-active flex flex-col items-center justify-center gap-1 transition">
@@ -150,7 +144,6 @@
     </div>
   </nav>
 
-  <!-- KAHVE FALI MODÜLÜ -->
   <section id="section-kahve" class="space-y-4">
     <div class="flex justify-center gap-2 text-xs font-semibold">
       <button onclick="setCoffeeMode('tek')" id="mode-coffee-tek" class="px-4 py-1.5 rounded-xl border border-amber-400/50 bg-amber-500/20 text-amber-300">Tek Kişilik Fal</button>
@@ -176,7 +169,6 @@
 
       <div id="preview-grid" class="hidden grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-amber-500/20"></div>
 
-      <!-- AKLINDAKİ ÖZEL NİYET / SORU KUTUSU -->
       <div class="mt-4 pt-3 border-t border-white/10 text-left">
         <label class="block text-[11px] text-amber-300 font-semibold mb-1 flex items-center gap-1.5">
           <i class="fa-solid fa-sparkles text-amber-400"></i> Fincanı Kapatırken Tuttuğun Niyet (İsteğe Bağlı):
@@ -187,16 +179,15 @@
     </div>
 
     <div class="flex items-center justify-between text-xs text-gray-400 px-1">
-      <span>Ücret: <b class="text-amber-400">50 Jeton</b></span>
+      <span>Ücret: <b class="text-amber-400">100 Jeton</b></span>
       <span class="text-purple-300">Fincan & Tabak ayrı yorumlanır ✦</span>
     </div>
 
     <button onclick="startQueueAndRead('kahve')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 font-bold text-slate-950 shadow-xl shadow-amber-500/25 active:scale-98 transition cinzel text-sm tracking-wider">
-      <i class="fa-solid fa-sparkles"></i> Fincanımı Gönder (50 Jeton)
+      <i class="fa-solid fa-sparkles"></i> Fincanımı Gönder (100 Jeton)
     </button>
   </section>
 
-  <!-- TAROT MODÜLÜ -->
   <section id="section-tarot" class="hidden space-y-4">
     <div class="glass-card rounded-3xl p-5 text-center">
       <div class="flex justify-center gap-2 mb-4 text-xs font-medium">
@@ -257,12 +248,11 @@
       </div>
 
       <button onclick="startQueueAndRead('tarot')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-800 font-bold text-white shadow-xl shadow-purple-900/40 active:scale-98 transition cinzel text-sm tracking-wider">
-        Kartları Yorumla (40 Jeton)
+        Kartları Yorumla (50 Jeton)
       </button>
     </div>
   </section>
 
-  <!-- EL FALI -->
   <section id="section-el" class="hidden space-y-4">
     <div class="glass-card rounded-3xl p-5 text-center relative overflow-hidden">
       <input type="file" id="palm-photo" accept="image/*" class="hidden" onchange="previewPalmImage(event)">
@@ -276,11 +266,10 @@
       </label>
     </div>
     <button onclick="startQueueAndRead('el')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-700 to-purple-800 font-bold text-white shadow-xl shadow-amber-900/30 active:scale-98 transition cinzel text-sm tracking-wider">
-      El Çizgilerimi Analiz Et (40 Jeton)
+      El Çizgilerimi Analiz Et (50 Jeton)
     </button>
   </section>
 
-  <!-- ASTROLOJİ & BURÇLAR -->
   <section id="section-astro" class="hidden space-y-4">
     <div class="glass-card rounded-3xl p-5">
       <div class="text-center mb-4">
@@ -310,7 +299,6 @@
     </div>
   </section>
 
-  <!-- AŞK VE BURÇ UYUMU -->
   <section id="section-uyum" class="hidden space-y-4">
     <div class="glass-card rounded-3xl p-5 space-y-4">
       <div class="text-center">
@@ -339,7 +327,6 @@
     </div>
   </section>
 
-  <!-- RÜYA TABİRİ -->
   <section id="section-ruya" class="hidden space-y-4">
     <div class="glass-card rounded-3xl p-5 space-y-3">
       <div class="text-center mb-1">
@@ -353,11 +340,10 @@
     </div>
   </section>
 
-  <!-- GÜNÜN MİSTİK KURABİYESİ -->
   <section id="section-niyet" class="hidden space-y-4">
     <div class="glass-card rounded-3xl p-6 text-center space-y-4">
       <h3 class="cinzel text-xs text-amber-300 tracking-wider">GÜNÜN KOZMİK NİYETİ</h3>
-      <p class="text-xs text-gray-300">Kozmik niyet taşını kırmak için taşa dokun (Ücretsizdir):</p>
+      <p class="text-xs text-gray-300">Kozmik niyet taşını kırmak için taşa dokun <b class="text-amber-300">(15 Jeton)</b>:</p>
       
       <div onclick="crackCookie()" class="w-32 h-32 mx-auto rounded-3xl bg-gradient-to-tr from-amber-500/20 via-purple-600/30 to-amber-400/20 border-2 border-amber-400/50 flex flex-col items-center justify-center cursor-pointer shadow-xl hover:scale-105 active:scale-95 transition group">
         <i id="cookie-icon" class="fa-solid fa-gem text-4xl text-amber-400 group-hover:rotate-12 transition"></i>
@@ -371,7 +357,6 @@
     </div>
   </section>
 
-  <!-- SIRA VE SOĞUMA SAYACI -->
   <div id="queue-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center z-50 p-6 text-center">
     <div class="relative w-24 h-24 mb-5">
       <div class="w-24 h-24 border-4 border-amber-400/20 border-t-amber-400 rounded-full animate-spin"></div>
@@ -379,17 +364,14 @@
     </div>
     <h3 class="cinzel text-lg font-bold text-amber-300 mb-1" id="queue-title">Fincanınız Soğuyor...</h3>
     <p class="text-xs text-purple-200 mb-4" id="queue-desc">Telveler fincana yerleşiyor, falcınız sıraya aldı.</p>
-    
     <div class="glass-card px-4 py-2 rounded-xl mb-6 border border-amber-400/30 inline-flex items-center gap-2 text-xs text-amber-400 font-bold">
       <i class="fa-solid fa-users"></i> Sıranız: <span id="queue-number">7</span>. kişi
     </div>
-
     <button onclick="skipQueueAndRead()" class="px-6 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold active:scale-95 transition flex items-center gap-2">
       <i class="fa-solid fa-bolt"></i> Beklemeden Hemen Yorumla
     </button>
   </div>
 
-  <!-- FAL SONUÇ KARTI -->
   <div id="result-container" class="hidden mt-6 glass-card rounded-3xl p-6 border border-amber-400/40 relative shadow-2xl">
     <div class="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
       <h3 class="cinzel font-bold text-amber-400 text-sm flex items-center gap-2">
@@ -402,7 +384,6 @@
       </div>
     </div>
 
-    <!-- TESPİT EDİLEN SEMBOLLER & TABAK DİLEK ENERJİSİ RADARI -->
     <div id="detected-symbols-area" class="hidden mb-5 glass-card rounded-2xl p-4 border border-amber-400/30 bg-purple-950/30 space-y-3">
       <div class="flex items-center justify-between pb-2 border-b border-white/10">
         <h4 class="text-xs font-bold text-amber-300 flex items-center gap-2 cinzel">
@@ -430,13 +411,12 @@
       </button>
     </div>
 
-    <!-- CANLI CHATBOT: FALCINA SORU SOR -->
     <div class="mt-6 pt-5 border-t border-amber-400/20 space-y-3">
       <div class="flex items-center justify-between">
         <h4 class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
           <i class="fa-solid fa-comments"></i> Falcına Ek Soru Sor
         </h4>
-        <span class="text-[10px] text-gray-400">Ücret: 20 Jeton</span>
+        <span class="text-[10px] text-gray-400">Ücret: 25 Jeton</span>
       </div>
 
       <div id="chat-messages" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
@@ -450,7 +430,6 @@
     </div>
   </div>
 
-  <!-- PROFİL & GELİŞMİŞ AYARLAR MODALI -->
   <div id="profile-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4">
     <div class="glass-card rounded-3xl p-6 w-full max-w-sm space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-white/10 pb-3">
@@ -552,7 +531,6 @@
     </div>
   </div>
 
-  <!-- JETON KAZAN MODALI -->
   <div id="token-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4">
     <div class="glass-card rounded-3xl p-6 w-full max-w-sm space-y-4 text-center">
       <div class="flex justify-between items-center border-b border-white/10 pb-3">
@@ -563,13 +541,13 @@
       </div>
 
       <div class="py-2">
-        <span class="text-3xl font-black text-amber-400" id="modal-token-display">50</span>
+        <span class="text-3xl font-black text-amber-400" id="modal-token-display">20</span>
         <span class="text-xs text-gray-400 block mt-1">Mevcut Jetonunuz</span>
         <span class="text-[11px] text-amber-300/90 block mt-1">✦ Kısa video izleyerek sınırsız +50 Jeton kazanabilirsiniz ✦</span>
       </div>
 
       <button onclick="claimDailyReward()" id="btn-daily-claim" class="w-full py-3 rounded-xl bg-purple-600/30 border border-purple-400/40 text-purple-200 font-bold text-xs flex items-center justify-center gap-2 transition">
-        <i class="fa-solid fa-gift"></i> Hoş Geldin Hediyesi (50 Jeton)
+        <i class="fa-solid fa-gift"></i> Hoş Geldin Hediyesi (20 Jeton)
       </button>
 
       <button onclick="watchRewardedAd()" id="btn-watch-ad" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-gray-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
@@ -578,7 +556,6 @@
     </div>
   </div>
 
-  <!-- DİNAMİK YENİ KULLANICI REHBERİ -->
   <div id="walkthrough-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center z-50 p-4">
     <div class="glass-card rounded-3xl p-6 w-full max-w-sm space-y-4 text-center border-2 border-amber-400/50 shadow-2xl">
       <div class="w-16 h-16 rounded-2xl glass-card mx-auto flex items-center justify-center border border-amber-400/60 text-amber-300 text-3xl shadow-lg gold-glow">
@@ -612,8 +589,8 @@
         <div class="p-3 rounded-2xl glass-card border border-white/10 flex items-start gap-3">
           <span class="w-6 h-6 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center font-bold shrink-0">3</span>
           <div>
-            <b class="text-pink-200 block">İlk Falın Bizden (50 Jeton)</b>
-            <span class="text-gray-300 text-[11px]">İlk falını ücretsiz baktır; ardından dilediğin zaman kısa video izleyerek sınırsız +50 Jeton kazan!</span>
+            <b class="text-pink-200 block">Sınırsız Video ile Jeton Kazan</b>
+            <span class="text-gray-300 text-[11px]">Başlangıç 20 jetonun hazır; dilediğin zaman kısa video izleyerek sınırsız +50 Jeton kazan!</span>
           </div>
         </div>
       </div>
@@ -624,7 +601,6 @@
     </div>
   </div>
 
-  <!-- FAL GEÇMİŞİ MODALI -->
   <div id="history-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4">
     <div class="glass-card rounded-3xl p-5 w-full max-w-sm max-h-[80vh] flex flex-col">
       <div class="flex justify-between items-center mb-3 pb-2 border-b border-white/10">
@@ -637,7 +613,6 @@
     </div>
   </div>
 
-  <!-- YÜKLENİYOR MODALI -->
   <div id="loading" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md flex flex-col items-center justify-center z-50 p-6 text-center">
     <div class="relative w-24 h-24 mb-5">
       <div class="w-24 h-24 border-4 border-amber-400/20 border-t-amber-400 rounded-full animate-spin"></div>
@@ -659,17 +634,14 @@
       navigator.serviceWorker.register('sw.js');
     }
 
-    // ⭐ GÜVENLİ CLOUDFLARE WORKER BAĞLANTISI (ANAHTARLAR SUNUCUDA GİZLİ) ⭐
     const WORKER_URL = "https://falima-bak-api.mehmetkhr.workers.dev";
 
-    // ================= TEK SEFERLİK 50 JETON HOŞ GELDİN SİSTEMİ =================
-    const hasWelcomeTokens = localStorage.getItem('fal_welcome_50');
-
+    const hasWelcomeTokens = localStorage.getItem('fal_welcome_v2');
     let userTokens;
     if (!hasWelcomeTokens) {
-      userTokens = 50;
+      userTokens = 20;
       localStorage.setItem('fal_tokens', userTokens);
-      localStorage.setItem('fal_welcome_50', 'true');
+      localStorage.setItem('fal_welcome_v2', 'true');
     } else {
       userTokens = parseInt(localStorage.getItem('fal_tokens') || '0', 10);
     }
@@ -684,7 +656,6 @@
     let currentCoffeeMode = 'tek';
     let pendingAction = null;
 
-    // ================= REHBER KONTROLÜ =================
     window.addEventListener('DOMContentLoaded', () => {
       if (!localStorage.getItem('fal_walkthrough_seen')) {
         setTimeout(openWalkthroughModal, 800);
@@ -700,14 +671,12 @@
       document.getElementById('walkthrough-modal').classList.add('hidden');
     };
 
-    // ================= PAYLAŞ, PUANLA VE GERİ BİLDİRİM MOTORU =================
     window.shareApp = function() {
       const shareData = {
         title: 'Falıma Bak - Kahve Falı & Tarot',
         text: '🔮 Fincanının fotoğrafını çek, telveleri yapay zeka analiz etsin! Gülfem Abla ve Tarot açılımları seni bekliyor. Sen de hemen dene:\n',
         url: 'https://play.google.com/store/apps/details?id=com.zirvelabs.falimabak'
       };
-
       if (navigator.share) {
         navigator.share(shareData).catch(() => {});
       } else {
@@ -727,13 +696,11 @@
       window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     };
 
-    // ================= YEREL ANDROID TTS & WEB ÇİFT MOTORLU SESLİ OKUMA =================
     let isSpeaking = false;
 
     window.toggleVoice = function() {
       const cleanText = currentFortune.replace(/[*#_~]/g, '').trim();
       if (!cleanText) return;
-
       const btnText = document.getElementById('voice-text');
 
       if (window.AndroidTTS) {
@@ -756,7 +723,6 @@
           if (btnText) btnText.innerText = "Sesli Oku";
           return;
         }
-
         window.speechSynthesis.cancel();
         window.speechSynthesis.resume();
         const utter = new SpeechSynthesisUtterance(cleanText);
@@ -872,7 +838,7 @@
     function spendTokens(cost) {
       if (userTokens < cost) {
         openTokenModal();
-        alert(`Falcınız hazır! Bu işlem için ${cost} jeton gerekiyor. Kısa bir video izleyerek +50 Jeton kazanıp hemen devam edebilirsiniz.`);
+        alert(`Falcınız hazır! Bu işlem için ${cost} jeton gerekiyor (Eksik: ${cost - userTokens} Jeton). Kısa video izleyerek +50 Jeton kazanabilirsiniz.`);
         return false;
       }
       userTokens -= cost;
@@ -895,7 +861,7 @@
     window.closeTokenModal = function() { document.getElementById('token-modal').classList.add('hidden'); };
 
     window.claimDailyReward = function() {
-      alert(`Hoş geldin hediyesi olan 50 Jeton ilk açılışta hesabınıza tanımlanır. Sonraki fallarınız için aşağıdan kısa video izleyerek sınırsız +50 Jeton kazanabilirsiniz. Mevcut bakiyeniz: ${userTokens} Jeton.`);
+      alert(`Hoş geldin hediyesi olan 20 Jeton ilk açılışta hesabınıza tanımlanır. Aşağıdaki butondan kısa video izleyerek sınırsız +50 Jeton kazanabilirsiniz. Bakiyeniz: ${userTokens} Jeton.`);
     };
 
     window.onAdMobRewardEarned = function(amount) {
@@ -1026,10 +992,7 @@
         icon.className = "fa-solid fa-volume-high text-xs text-amber-400 animate-pulse";
         text.innerText = "Müzik Açık";
         btn.className = "px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center gap-1 text-amber-300 transition active:scale-95";
-
-        globalAudio.play().catch(err => {
-          console.warn("Otomatik oynatma engeli:", err);
-        });
+        globalAudio.play().catch(err => console.warn("Otomatik oynatma engeli:", err));
       } else {
         globalAudio.pause();
         isMusicPlaying = false;
@@ -1293,7 +1256,7 @@
 
     async function executeCoffeeFortune() {
       if (!optimizedImages.length) { alert("Lütfen en az bir fincan veya tabak fotoğrafı ekleyin!"); return; }
-      if (!spendTokens(50)) return;
+      if (!spendTokens(100)) return;
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
@@ -1370,7 +1333,7 @@
 
     async function executeTarotFortune() {
       if (chosenTarotCards.includes(null)) { alert("Lütfen 3 kartı da açın!"); return; }
-      if (!spendTokens(40)) return;
+      if (!spendTokens(50)) return;
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
@@ -1384,7 +1347,7 @@
 
     async function executePalmFortune() {
       if (!palmImageBase64) { alert("Lütfen önce avuç içi fotoğrafı yükleyin!"); return; }
-      if (!spendTokens(40)) return;
+      if (!spendTokens(50)) return;
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
@@ -1441,6 +1404,7 @@
     }
 
     window.crackCookie = async function() {
+      if (!spendTokens(15)) return;
       const persona = getPersonaPrompt();
       const prompt = `${persona}\nKullanıcı için 2 cümlelik derin bir 'Günün Mistik Kehaneti & Olumlaması' yaz. Altına bir şanslı sayı ve uğurlu renk ekle.`;
       const text = await callGemini(prompt);
@@ -1462,7 +1426,7 @@
       const question = qInput.value.trim();
       if (!question) return;
 
-      if (!spendTokens(20)) return;
+      if (!spendTokens(25)) return;
 
       const chatContainer = document.getElementById('chat-messages');
       const btn = document.getElementById('btn-ask-followup');
