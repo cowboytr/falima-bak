@@ -36,20 +36,17 @@ jobs:
           mkdir -p android-project/app/src/main/res/drawable
           mkdir -p android-project/app/src/main/res/values
 
-          # 1. signing.keystore ve gerçek icon.png kopyala
           cp signing.keystore android-project/app/signing.keystore
           if [ -f "icon.png" ]; then
             cp icon.png android-project/app/src/main/res/drawable/ic_launcher.png
           fi
 
-          # 2. gradle.properties
           cat << 'EOF' > android-project/gradle.properties
           android.useAndroidX=true
           android.nonTransitiveRClass=true
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
           EOF
 
-          # 3. settings.gradle
           cat << 'EOF' > android-project/settings.gradle
           pluginManagement {
               repositories {
@@ -69,14 +66,12 @@ jobs:
           include ':app'
           EOF
 
-          # 4. root build.gradle
           cat << 'EOF' > android-project/build.gradle
           plugins {
               id 'com.android.application' version '8.4.2' apply false
           }
           EOF
 
-          # 5. app/build.gradle (SÜRÜM KODU: 5 - ADMOB REKLAM SÜRÜMÜ)
           cat << 'EOF' > android-project/app/build.gradle
           plugins {
               id 'com.android.application'
@@ -90,8 +85,8 @@ jobs:
                   applicationId "com.zirvelabs.falimabak"
                   minSdk 24
                   targetSdk 36
-                  versionCode 5
-                  versionName "1.0.4"
+                  versionCode 6
+                  versionName "1.0.5"
               }
 
               signingConfigs {
@@ -123,7 +118,6 @@ jobs:
           }
           EOF
 
-          # 6. strings.xml & themes.xml
           cat << 'EOF' > android-project/app/src/main/res/values/strings.xml
           <resources>
               <string name="app_name">Falıma Bak</string>
@@ -138,7 +132,6 @@ jobs:
           </resources>
           EOF
 
-          # 7. AndroidManifest.xml
           cat << 'EOF' > android-project/app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -176,7 +169,6 @@ jobs:
           </manifest>
           EOF
 
-          # 8. MainActivity.java (Dahili Android Yerel TextToSpeech + Google AdMob Ödüllü Reklam Motoru)
           cat << 'EOF' > android-project/app/src/main/java/com/zirvelabs/falimabak/MainActivity.java
           package com.zirvelabs.falimabak;
 
@@ -188,20 +180,26 @@ jobs:
           import android.os.Bundle;
           import android.speech.tts.TextToSpeech;
           import android.view.KeyEvent;
+          import android.view.ViewGroup;
           import android.webkit.JavascriptInterface;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.LinearLayout;
           import androidx.annotation.NonNull;
           import androidx.annotation.Nullable;
           import androidx.appcompat.app.AppCompatActivity;
           import com.google.android.gms.ads.AdError;
           import com.google.android.gms.ads.AdRequest;
+          import com.google.android.gms.ads.AdSize;
+          import com.google.android.gms.ads.AdView;
           import com.google.android.gms.ads.FullScreenContentCallback;
           import com.google.android.gms.ads.LoadAdError;
           import com.google.android.gms.ads.MobileAds;
+          import com.google.android.gms.ads.interstitial.InterstitialAd;
+          import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
           import com.google.android.gms.ads.rewarded.RewardedAd;
           import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
           import java.util.Locale;
@@ -209,14 +207,20 @@ jobs:
           public class MainActivity extends AppCompatActivity {
 
               private WebView webView;
+              private AdView adView;
               private ValueCallback<Uri[]> mFilePathCallback;
               private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
               private TextToSpeech tts;
               private boolean isTtsReady = false;
 
               private static final String REWARDED_AD_UNIT_ID = "ca-app-pub-4115114307700335/2990319242";
+              private static final String INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-4115114307700335/3288255616";
+              private static final String BANNER_AD_UNIT_ID = "ca-app-pub-4115114307700335/8769354999";
+
               private RewardedAd rewardedAd;
+              private InterstitialAd interstitialAd;
               private boolean isAdLoading = false;
+              private boolean isInterstitialLoading = false;
 
               public class AndroidTTSBridge {
                   @JavascriptInterface
@@ -283,6 +287,30 @@ jobs:
                           }
                       });
                   }
+
+                  @JavascriptInterface
+                  public void showInterstitialAd() {
+                      runOnUiThread(() -> {
+                          if (interstitialAd != null) {
+                              interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                                  @Override
+                                  public void onAdDismissedFullScreenContent() {
+                                      interstitialAd = null;
+                                      loadInterstitialAd();
+                                  }
+
+                                  @Override
+                                  public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                                      interstitialAd = null;
+                                      loadInterstitialAd();
+                                  }
+                              });
+                              interstitialAd.show(MainActivity.this);
+                          } else {
+                              loadInterstitialAd();
+                          }
+                      });
+                  }
               }
 
               private void loadRewardedAd() {
@@ -304,12 +332,61 @@ jobs:
                   });
               }
 
+              private void loadInterstitialAd() {
+                  if (isInterstitialLoading || interstitialAd != null) return;
+                  isInterstitialLoading = true;
+                  AdRequest adRequest = new AdRequest.Builder().build();
+                  InterstitialAd.load(this, INTERSTITIAL_AD_UNIT_ID, adRequest, new InterstitialAdLoadCallback() {
+                      @Override
+                      public void onAdLoaded(@NonNull InterstitialAd ad) {
+                          interstitialAd = ad;
+                          isInterstitialLoading = false;
+                      }
+
+                      @Override
+                      public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                          interstitialAd = null;
+                          isInterstitialLoading = false;
+                      }
+                  });
+              }
+
               @SuppressLint("SetJavaScriptEnabled")
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
 
-                  MobileAds.initialize(this, initializationStatus -> runOnUiThread(this::loadRewardedAd));
+                  LinearLayout rootLayout = new LinearLayout(this);
+                  rootLayout.setOrientation(LinearLayout.VERTICAL);
+                  rootLayout.setLayoutParams(new ViewGroup.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT,
+                      ViewGroup.LayoutParams.MATCH_PARENT
+                  ));
+
+                  webView = new WebView(this);
+                  webView.setLayoutParams(new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT,
+                      0,
+                      1.0f
+                  ));
+
+                  adView = new AdView(this);
+                  adView.setAdSize(AdSize.BANNER);
+                  adView.setAdUnitId(BANNER_AD_UNIT_ID);
+                  adView.setLayoutParams(new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT,
+                      ViewGroup.LayoutParams.WRAP_CONTENT
+                  ));
+
+                  rootLayout.addView(webView);
+                  rootLayout.addView(adView);
+                  setContentView(rootLayout);
+
+                  MobileAds.initialize(this, initializationStatus -> runOnUiThread(() -> {
+                      loadRewardedAd();
+                      loadInterstitialAd();
+                      adView.loadAd(new AdRequest.Builder().build());
+                  }));
 
                   tts = new TextToSpeech(this, status -> {
                       if (status == TextToSpeech.SUCCESS) {
@@ -319,9 +396,6 @@ jobs:
                           }
                       }
                   });
-
-                  webView = new WebView(this);
-                  setContentView(webView);
 
                   WebSettings settings = webView.getSettings();
                   settings.setJavaScriptEnabled(true);
@@ -390,7 +464,26 @@ jobs:
               }
 
               @Override
+              protected void onPause() {
+                  if (adView != null) {
+                      adView.pause();
+                  }
+                  super.onPause();
+              }
+
+              @Override
+              protected void onResume() {
+                  super.onResume();
+                  if (adView != null) {
+                      adView.resume();
+                  }
+              }
+
+              @Override
               protected void onDestroy() {
+                  if (adView != null) {
+                      adView.destroy();
+                  }
                   if (tts != null) {
                       tts.stop();
                       tts.shutdown();
@@ -400,7 +493,6 @@ jobs:
           }
           EOF
 
-      # 9. Build AAB Bundle
       - name: Build AAB Bundle
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
