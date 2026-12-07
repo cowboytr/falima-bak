@@ -71,7 +71,7 @@
 
   <div class="glass-card rounded-2xl p-2 mb-4 flex items-center justify-between gap-1 text-xs">
     <button onclick="openTokenModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center gap-1 text-xs text-amber-300 font-bold active:scale-95 transition">
-      <span>🪙</span> <span id="token-balance">20</span> <span class="text-[10px] text-amber-400/80 font-normal">Jeton</span>
+      <span>🪙</span> <span id="token-balance">50</span> <span class="text-[10px] text-amber-400/80 font-normal">Jeton</span>
     </button>
 
     <button onclick="toggleAmbientMusic()" id="btn-ambient" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-1 text-gray-300 hover:text-amber-300 transition active:scale-95">
@@ -541,13 +541,13 @@
       </div>
 
       <div class="py-2">
-        <span class="text-3xl font-black text-amber-400" id="modal-token-display">20</span>
+        <span class="text-3xl font-black text-amber-400" id="modal-token-display">50</span>
         <span class="text-xs text-gray-400 block mt-1">Mevcut Jetonunuz</span>
-        <span class="text-[11px] text-amber-300/90 block mt-1">✦ Kısa video izleyerek sınırsız +50 Jeton kazanabilirsiniz ✦</span>
+        <span class="text-[11px] text-amber-300/90 block mt-1">✦ Her gün 50 Jeton otomatik yenilenir ✦</span>
       </div>
 
       <button onclick="claimDailyReward()" id="btn-daily-claim" class="w-full py-3 rounded-xl bg-purple-600/30 border border-purple-400/40 text-purple-200 font-bold text-xs flex items-center justify-center gap-2 transition">
-        <i class="fa-solid fa-gift"></i> Hoş Geldin Hediyesi (20 Jeton)
+        <i class="fa-solid fa-calendar-check"></i> Günlük 50 Jeton Paketi (Aktif)
       </button>
 
       <button onclick="watchRewardedAd()" id="btn-watch-ad" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-gray-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
@@ -589,8 +589,8 @@
         <div class="p-3 rounded-2xl glass-card border border-white/10 flex items-start gap-3">
           <span class="w-6 h-6 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center font-bold shrink-0">3</span>
           <div>
-            <b class="text-pink-200 block">Sınırsız Video ile Jeton Kazan</b>
-            <span class="text-gray-300 text-[11px]">Başlangıç 20 jetonun hazır; dilediğin zaman kısa video izleyerek sınırsız +50 Jeton kazan!</span>
+            <b class="text-pink-200 block">Günlük 50 Jetonun Hazır</b>
+            <span class="text-gray-300 text-[11px]">Her gün 50 Jeton otomatik yenilenir; dilediğin zaman kısa video izleyerek sınırsız +50 Jeton kazan!</span>
           </div>
         </div>
       </div>
@@ -623,7 +623,7 @@
   </div>
 
   <div class="text-center text-[10px] text-gray-500 py-3 mt-4">
-    ✦ Falıma Bak v2.1 (Kişiselleştirilmiş Mağaza Sürümü) ✦
+    ✦ Falıma Bak v2.2 (Canlı Mağaza Sürümü) ✦
   </div>
 
   <canvas id="story-canvas" width="1080" height="1920" class="hidden"></canvas>
@@ -636,14 +636,16 @@
 
     const WORKER_URL = "https://falima-bak-api.mehmetkhr.workers.dev";
 
-    const hasWelcomeTokens = localStorage.getItem('fal_welcome_v2');
+    const todayStr = new Date().toDateString();
+    const lastDailyGrant = localStorage.getItem('last_daily_grant');
+
     let userTokens;
-    if (!hasWelcomeTokens) {
-      userTokens = 20;
+    if (lastDailyGrant !== todayStr) {
+      userTokens = 50;
       localStorage.setItem('fal_tokens', userTokens);
-      localStorage.setItem('fal_welcome_v2', 'true');
+      localStorage.setItem('last_daily_grant', todayStr);
     } else {
-      userTokens = parseInt(localStorage.getItem('fal_tokens') || '0', 10);
+      userTokens = parseInt(localStorage.getItem('fal_tokens') || '50', 10);
     }
 
     let optimizedImages = [];
@@ -655,6 +657,14 @@
     let currentPersona = 'gulfem';
     let currentCoffeeMode = 'tek';
     let pendingAction = null;
+    let adInterstitialCounter = 0;
+
+    function maybeShowInterstitial() {
+      adInterstitialCounter++;
+      if (adInterstitialCounter % 2 === 1 && window.AndroidAds && typeof window.AndroidAds.showInterstitialAd === 'function') {
+        window.AndroidAds.showInterstitialAd();
+      }
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       if (!localStorage.getItem('fal_walkthrough_seen')) {
@@ -861,7 +871,7 @@
     window.closeTokenModal = function() { document.getElementById('token-modal').classList.add('hidden'); };
 
     window.claimDailyReward = function() {
-      alert(`Hoş geldin hediyesi olan 20 Jeton ilk açılışta hesabınıza tanımlanır. Aşağıdaki butondan kısa video izleyerek sınırsız +50 Jeton kazanabilirsiniz. Bakiyeniz: ${userTokens} Jeton.`);
+      alert(`Her gün 50 Mistik Jetonunuz otomatik olarak yenilenir. Aşağıdan kısa video izleyerek sınırsız +50 Jeton kazanabilirsiniz. Şu anki bakiyeniz: ${userTokens} Jeton.`);
     };
 
     window.onAdMobRewardEarned = function(amount) {
@@ -1029,6 +1039,7 @@
 
     window.skipQueueAndRead = function() {
       document.getElementById('queue-modal').classList.add('hidden');
+      maybeShowInterstitial();
       if (pendingAction === 'kahve') executeCoffeeFortune();
       else if (pendingAction === 'tarot') executeTarotFortune();
       else if (pendingAction === 'el') executePalmFortune();
@@ -1405,6 +1416,7 @@
 
     window.crackCookie = async function() {
       if (!spendTokens(15)) return;
+      maybeShowInterstitial();
       const persona = getPersonaPrompt();
       const prompt = `${persona}\nKullanıcı için 2 cümlelik derin bir 'Günün Mistik Kehaneti & Olumlaması' yaz. Altına bir şanslı sayı ve uğurlu renk ekle.`;
       const text = await callGemini(prompt);
