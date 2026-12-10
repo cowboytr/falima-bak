@@ -422,7 +422,7 @@
       <div id="chat-messages" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
 
       <div class="flex gap-2">
-        <input type="text" id="followup-question" placeholder="Örn: Abla o M harfi kim, ne zaman arar?" class="flex-1 glass-card rounded-xl px-3.5 py-2.5 text-xs text-amber-100 placeholder-gray-500 focus:outline-none focus:border-amber-400">
+        <input type="text" id="followup-question" placeholder="Örn: Abla falda çıkan bu durumla ilgili ne zaman haber alırım?" class="flex-1 glass-card rounded-xl px-3.5 py-2.5 text-xs text-amber-100 placeholder-gray-500 focus:outline-none focus:border-amber-400">
         <button onclick="askFollowupQuestion()" id="btn-ask-followup" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold text-xs active:scale-95 transition flex items-center gap-1">
           <i class="fa-solid fa-paper-plane"></i> Sor
         </button>
@@ -442,7 +442,7 @@
       <div class="space-y-3 text-xs">
         <div>
           <label class="block text-gray-300 mb-1 font-semibold">Adınız:</label>
-          <input type="text" id="profile-name" placeholder="Örn: Mehmet" class="w-full glass-card rounded-xl p-2.5 text-amber-200 focus:outline-none focus:border-amber-400">
+          <input type="text" id="profile-name" placeholder="Adınızı yazın" class="w-full glass-card rounded-xl p-2.5 text-amber-200 focus:outline-none focus:border-amber-400">
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -623,7 +623,7 @@
   </div>
 
   <div class="text-center text-[10px] text-gray-500 py-3 mt-4">
-    ✦ Falıma Bak v2.2 (Canlı Mağaza Sürümü) ✦
+    ✦ Falıma Bak v2.3 (Kişiselleştirilmiş Mağaza Sürümü) ✦
   </div>
 
   <canvas id="story-canvas" width="1080" height="1920" class="hidden"></canvas>
@@ -937,7 +937,7 @@
     window.closeProfileModal = function() { document.getElementById('profile-modal').classList.add('hidden'); };
 
     window.saveUserProfile = function() {
-      const name = document.getElementById('profile-name').value.trim() || "Mehmet";
+      const name = document.getElementById('profile-name').value.trim();
       const gender = document.getElementById('profile-gender').value;
       const birthdate = document.getElementById('profile-birthdate').value;
       const relation = document.getElementById('profile-relation').value;
@@ -958,7 +958,7 @@
     };
 
     function getUserProfileContext() {
-      const name = localStorage.getItem('profile_name') || "Mehmet";
+      const name = localStorage.getItem('profile_name') || "Değerli danışanım";
       const gender = localStorage.getItem('profile_gender') || "Kadın";
       const birthdate = localStorage.getItem('profile_birthdate') || "";
       const relation = localStorage.getItem('profile_relation') || "Bekar";
@@ -975,12 +975,12 @@
       }
 
       return `KULLANICI PROFİLİ:
-- İsim: ${name}
+- Hitap/İsim: ${name}
 - Cinsiyet: ${gender}${ageZodiacInfo}
 - İlişki Durumu: ${relation}
 - Meslek/Durum: ${job}
 - Falda En Çok Merak Ettiği Odak Alanı: ${focus}
-- Bugünkü Enerji Hali: ${mood} (NOT: Ruh halini abartmadan, temkinli, ılımlı ve şefkatli bir üslupla hissettir). Bu bilgileri falın içine doğal bir bilgelikle yedir.`;
+- Bugünkü Enerji Hali: ${mood} (NOT: Yorumu doğrudan bu profile göre yap. Sadece iyi şeyler söyleme; risk veya olumsuz durum varsa nazikçe uyar).`;
     }
 
     let isMusicPlaying = false;
@@ -1216,15 +1216,7 @@
     async function callGemini(promptText, imagesB64 = []) {
       safeToggleLoading(true);
 
-      const cosmicSeeds = [
-        "Bugün gökyüzünde sıra dışı bir enerji var. Kehanetlerinde asla klasik, birbirini tekrar eden kalıplar kullanma; nokta atışı, keskin ve şaşırtıcı detaylar ver.",
-        "Bugün telveler ve semboller çok gizemli mesajlar fısıldıyor. Benzersiz, daha önce duyulmamış metaforlar kur.",
-        "Kader çarkı bugün çok hızlı dönüyor. Tarihlere, harflere ve ani gelişmelere odaklanarak tamamen özgün ve sarsıcı bir kehanet yaz."
-      ];
-      const seed = cosmicSeeds[Math.floor(Math.random() * cosmicSeeds.length)];
-      const finalPrompt = `${seed}\n\n${promptText}`;
-
-      let partsList = [{ text: finalPrompt }];
+      let partsList = [{ text: promptText }];
       if (imagesB64 && imagesB64.length > 0) {
         imagesB64.slice(0, 4).forEach(b64 => {
           partsList.push({
@@ -1276,27 +1268,24 @@
 
       let intentInstruction = "";
       if (specificIntent) {
-        intentInstruction = `\nÖNEMLİ KULLANICI NİYETİ: Kullanıcı fincanını kapatırken aklından şu soruyu/niyeti tuttu: "${specificIntent}". Fincanın içindeki telveleri, sembolleri ve yolları bu niyetle doğrudan ilişkilendirerek ona sanki fincanda görmüş gibi nokta atışı, tatmin edici ve gizemli bir cevap ver.`;
+        intentInstruction = `\nÖNEMLİ KULLANICI NİYETİ: Kullanıcı fincanını kapatırken aklından şu soruyu/niyeti tuttu: "${specificIntent}". Fincanın içindeki telveleri bu niyetle doğrudan ilişkilendirerek cevap ver.`;
       }
 
       let modeDesc = currentCoffeeMode === 'cift'
-        ? "Bu bir ÇİFT / AŞK FİNCANI FALIDIR. Kullanıcı hem kendi hem partnerinin fincanını yükledi. İki fincanı karşılaştırıp aşk bağını yorumla."
+        ? "Bu bir ÇİFT / AŞK FİNCANI FALIDIR. İki fincanı karşılaştırıp aşk bağını ve varsa riskleri yorumla."
         : "Bu kişisel kahve falıdır.";
 
       const prompt = `${persona}\n${profile}${intentInstruction}\n${modeDesc}
-      Sana yüklenen tüm fincan ve tabak fotoğraflarını dikkatle incele.
-      Falını net olarak şu 4 ana başlık altında topla:
-      1. ☕ FİNCAN İÇİ ANALİZİ (Ruh halin, kalbindeki harfler, aşk, çıkacak yollar ve engeller)
-      2. 🍽️ TABAK ANALİZİ (Hane içi durumu, aile, varsa nazar/gözler, haneye girecek para ve ferahlama)
-      3. 💼 İŞ VE GELECEK KAPILARI
-      4. ⏳ 3 VAKTE KADAR GERÇEKLEŞECEK NET BİR ALAMET
+      Sana yüklenen fincan ve tabak fotoğraflarını dikkatle incele. Gerçekçi ol: olumlu gelişmelerle birlikte varsa dikkat edilmesi gereken riskleri veya uyarıları da nazikçe söyle.
+      Falını şu 4 ana başlık altında topla:
+      1. ☕ FİNCAN İÇİ ANALİZİ
+      2. 🍽️ TABAK ANALİZİ
+      3. 💼 İŞ, PARA VE DİKKAT EDİLMESİ GEREKENLER
+      4. ⏳ YAKIN ZAMAN ÖNGÖRÜSÜ
 
-      ÖNEMLİ: Fal metninin EN SONUNA fincanda tespit ettiğin en belirgin 2-3 telve şeklini ve fincanın neresinde gördüğünü tam olarak şu formatta JSON olarak ekle:
+      ÖNEMLİ: Fal metninin EN SONUNA bu fotoğrafta gerçekten gördüğün en belirgin 2-3 telve şeklini (klişe olmadan, her fotoğrafa özgü) şu JSON formatında ekle:
       ###SEMBOLLER###
-      [
-        {"sembol": "Şahlanan At", "konum": "Fincan ağzının sağında", "anlam": "Çok tez bir kısmet ve terfi kapıda"},
-        {"sembol": "Çatallı Yol", "konum": "Fincanın orta kısmında", "anlam": "Önünde iki seçenek belirecek"}
-      ]
+      [{"sembol": "<gördüğün sembol>", "konum": "<fincandaki yeri>", "anlam": "<kısa yorumu>"}]
       ###SEMBOLLER_SONU###`;
 
       document.getElementById('fortune-title').innerText = currentCoffeeMode === 'cift' ? "Çift & Aşk Kahve Falı:" : "Özel Kahve Falınız:";
@@ -1348,7 +1337,7 @@
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
-      const prompt = `${persona}\n${profile}\nKullanıcı 78 kartlık desteden Tarot açılımı yaptı (${currentTarotSpread}). Seçilen kartlar: 1: ${chosenTarotCards[0].name}, 2: ${chosenTarotCards[1].name}, 3: ${chosenTarotCards[2].name}. Bu kartları kullanıcının yaşına, odaklandığı konuya ve hayat dinamiklerine bağlayarak büyüleyici ve derin bir kehanet yaz.`;
+      const prompt = `${persona}\n${profile}\nKullanıcı 78 kartlık desteden Tarot açılımı yaptı (${currentTarotSpread}). Seçilen kartlar: 1: ${chosenTarotCards[0].name}, 2: ${chosenTarotCards[1].name}, 3: ${chosenTarotCards[2].name}. Bu kartların gerçek anlamlarını (olumsuz/uyarıcı yönleri varsa onları da dürüstçe belirterek) kullanıcının profiline bağlayarak yorumla.`;
       
       document.getElementById('fortune-title').innerText = "Tarot Kehanetiniz:";
       document.getElementById('detected-symbols-area').classList.add('hidden');
@@ -1362,7 +1351,7 @@
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
-      const prompt = `${persona}\n${profile}\nAvuç içi fotoğrafındaki Hayat, Akıl, Kalp çizgilerini ve el tepelerini kullanıcının yaşı ve odak alanıyla eşleştirerek mistik, derin bir el falı yorumu yap.`;
+      const prompt = `${persona}\n${profile}\nAvuç içi fotoğrafındaki Hayat, Akıl, Kalp çizgilerini ve el tepelerini kullanıcının profiliyle eşleştirerek gerçekçi, olumsuz veya dikkat edilmesi gereken işaretler varsa onları da uyararak yorumla.`;
       
       document.getElementById('fortune-title').innerText = "El Falı Çizgi Analizi:";
       document.getElementById('detected-symbols-area').classList.add('hidden');
@@ -1376,7 +1365,7 @@
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
-      const prompt = `${persona}\n${profile}\nBurç: ${selectedZodiacSign}. Günün gökyüzü gezegen transitlerini dikkate alarak Aşk, Kariyer, Şanslı Rengi ve Sayısını içeren bir günlük burç kehaneti yaz.`;
+      const prompt = `${persona}\n${profile}\nBurç: ${selectedZodiacSign}. Günün gökyüzü transitlerini dikkate alarak Aşk, Kariyer, dikkat edilmesi gereken riskler, Şanslı Renk ve Sayı içeren bir günlük burç yorumu yaz.`;
       
       document.getElementById('fortune-title').innerText = `${selectedZodiacSign} Burcu Kehaneti:`;
       document.getElementById('detected-symbols-area').classList.add('hidden');
@@ -1391,7 +1380,7 @@
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
-      const prompt = `${persona}\n${profile}\n${s1} ve ${s2} burçlarının aşk, tutku ve evlilik uyumunu analiz et. - Aşk Uyum Yüzdesi: % (Net bir yüzde ver), - Çekim Alanları, - Dikkat Edilmesi Gereken Fırtınalar, - Kozmik Aşk Tavsiyesi şeklinde hazırla.`;
+      const prompt = `${persona}\n${profile}\n${s1} ve ${s2} burçlarının aşk, tutku ve evlilik uyumunu gerçekçi analiz et. - Aşk Uyum Yüzdesi: %, - Çekim Alanları, - Dikkat Edilmesi Gereken Fırtınalar/Uyumsuzluklar, - Kozmik Tavsiye şeklinde hazırla.`;
       
       document.getElementById('fortune-title').innerText = `${s1} & ${s2} Aşk Uyumu:`;
       document.getElementById('detected-symbols-area').classList.add('hidden');
@@ -1406,7 +1395,7 @@
 
       const persona = getPersonaPrompt();
       const profile = getUserProfileContext();
-      const prompt = `${persona}\n${profile}\nKullanıcının rüyası: "${dream}". Sembolleri ve bilinçaltı mesajını derinlemesine tabir et.`;
+      const prompt = `${persona}\n${profile}\nKullanıcının rüyası: "${dream}". Sembolleri, bilinçaltı mesajını ve varsa uyarıcı anlamlarını dürüstçe tabir et.`;
       
       document.getElementById('fortune-title').innerText = "Rüya Tabiri Kehaneti:";
       document.getElementById('detected-symbols-area').classList.add('hidden');
@@ -1418,7 +1407,8 @@
       if (!spendTokens(15)) return;
       maybeShowInterstitial();
       const persona = getPersonaPrompt();
-      const prompt = `${persona}\nKullanıcı için 2 cümlelik derin bir 'Günün Mistik Kehaneti & Olumlaması' yaz. Altına bir şanslı sayı ve uğurlu renk ekle.`;
+      const profile = getUserProfileContext();
+      const prompt = `${persona}\n${profile}\nKullanıcı için 2 cümlelik derin bir 'Günün Mistik Kehaneti & Uyarısı' yaz. Altına bir şanslı sayı ve uğurlu renk ekle.`;
       const text = await callGemini(prompt);
       document.getElementById('cookie-text').innerText = text;
       document.getElementById('cookie-result').classList.remove('hidden');
@@ -1460,7 +1450,7 @@
         const prompt = `${persona}\n${profile}\n
         ÖNCEKİ BAKTIĞIN FAL METNİ:\n"${currentFortune}"\n
         KULLANICI SANA ŞU SORUYU SORDU:\n"${question}"\n
-        Falcılık rolünü hiç bozmadan sıcak, samimi ve net bir cevap ver.`;
+        Falcılık rolünü bozmadan dürüst, sıcak ve net bir cevap ver.`;
 
         const answer = await callGemini(prompt);
         chatContainer.innerHTML += `
